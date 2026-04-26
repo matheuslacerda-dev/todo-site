@@ -1,0 +1,20 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Delete Task // Tasks{% endblock %}
+
+{% block content %}
+<h2 style="font-family: var(--font-code); color: var(--color-white); text-transform: uppercase; margin-bottom: var(--space-4);">Warning</h2>
+
+<div class="card" style="border-left: 4px solid var(--color-error);">
+    <div class="card-label" style="color: var(--color-error);">[!] Destructive Action</div>
+    <div class="card-value">Are you sure you want to delete task #{{ object.pk }}?</div>
+    <p style="margin-top: var(--space-2);">"{{ object.content }}"</p>
+    <p style="margin-top: var(--space-2); font-size: var(--text-small);">This record will be permanently erased.</p>
+    
+    <form method="post" style="margin-top: var(--space-4);">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Erase Data</button>
+        <a href="{% url 'todo:task_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

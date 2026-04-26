@@ -1,0 +1,53 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}To-Dos // Tasks{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: var(--space-5);">
+    <h2 style="font-family: var(--font-code); color: var(--color-white); text-transform: uppercase;">Task List</h2>
+</div>
+
+{% for task in tasks %}
+<div class="card {% if task.is_done %}card-done{% else %}card-pending{% endif %}">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <div class="card-label">
+                #{{ task.pk }} 
+                {% if task.deadline %} 
+                — Due: {{ task.deadline|date:"m/d/Y H:i" }} 
+                {% endif %}
+            </div>
+            <div class="card-value">
+                {% if task.is_done %}
+                <span style="text-decoration: line-through; opacity: 0.5;">{{ task.content }}</span>
+                {% else %}
+                {{ task.content }}
+                {% endif %}
+            </div>
+            <div style="margin-top: var(--space-2);">
+                {% for tag in task.tags.all %}
+                <span class="tag">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div style="display: flex; gap: var(--space-2);">
+            <a href="{% url 'todo:toggle_task_status' task.pk %}" class="btn {% if task.is_done %}btn-secondary{% else %}btn-primary{% endif %}" style="min-width: 100px; text-align: center;">
+                {% if task.is_done %}Undo{% else %}Done{% endif %}
+            </a>
+            <a href="{% url 'todo:task_update' task.pk %}" class="btn" style="background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-white);">Edit</a>
+            <a href="{% url 'todo:task_delete' task.pk %}" class="btn" style="border: 1px solid var(--color-error); color: var(--color-error);">Delete</a>
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="card" style="text-align: center; padding: var(--space-6); border: 2px dashed var(--color-border);">
+    <div class="card-value">No tasks found.</div>
+    <p style="margin-top: var(--space-2);">Start by registering a new goal.</p>
+</div>
+{% endfor %}
+
+<div style="margin-top: var(--space-5);">
+    <a href="{% url 'todo:task_create' %}" class="btn btn-primary" style="padding: var(--space-3) var(--space-5);">+ New Task</a>
+</div>
+{% endblock %}

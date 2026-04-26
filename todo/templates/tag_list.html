@@ -1,0 +1,28 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Tags // Tasks{% endblock %}
+
+{% block content %}
+<h2 style="font-family: var(--font-code); color: var(--color-white); text-transform: uppercase; margin-bottom: var(--space-4);">Tag Index</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3);">
+{% for tag in tags %}
+<div class="card" style="border-left: 4px solid var(--color-white);">
+    <div class="card-label">Tag ID: #{{ tag.pk }}</div>
+    <div class="card-value">#{{ tag.name|upper }}</div>
+    <div style="margin-top: var(--space-3);">
+        <a href="{% url 'todo:tag_update' tag.pk %}" class="btn" style="color: var(--color-text); font-size: 10px;">[EDIT]</a>
+        <a href="{% url 'todo:tag_delete' tag.pk %}" class="btn" style="color: var(--color-error); font-size: 10px;">[DELETE]</a>
+    </div>
+</div>
+{% empty %}
+<div class="card" style="grid-column: 1 / -1; text-align: center; border: 2px dashed var(--color-border);">
+    <div class="card-value">No tags defined.</div>
+</div>
+{% endfor %}
+</div>
+
+<div style="margin-top: var(--space-5);">
+    <a href="{% url 'todo:tag_create' %}" class="btn btn-primary">+ Define New Tag</a>
+</div>
+{% endblock %}

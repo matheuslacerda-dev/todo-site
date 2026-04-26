@@ -1,0 +1,30 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<div style="padding: var(--space-6) 0;">
+    <h1 style="font-size: 4rem; color: var(--color-white); margin-bottom: var(--space-2);">TASKS</h1>
+    <p style="font-size: 1.25rem; max-width: 40ch; margin-bottom: var(--space-5);">
+        A simple task manager, focused on what really needs to be done.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5);">
+        <div class="card card-pending">
+            <div class="card-label">Status</div>
+            <div class="card-value">Open</div>
+            <div style="margin-top: var(--space-2);">Manage your pending tasks</div>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--color-white);">
+            <div class="card-label">Organization</div>
+            <div class="card-value">Tags</div>
+            <div style="margin-top: var(--space-2);">Categorize your goals</div>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: var(--space-3);">
+        <a href="{% url 'todo:task_list' %}" class="btn btn-primary" style="padding: var(--space-3) var(--space-5); font-size: var(--text-body);">View Tasks</a>
+        <a href="{% url 'todo:tag_list' %}" class="btn btn-secondary" style="padding: var(--space-3) var(--space-5); font-size: var(--text-body);">Settings</a>
+    </div>
+</div>
+{% endblock %}

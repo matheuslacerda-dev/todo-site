@@ -1,0 +1,95 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Manage Task // Tasks{% endblock %}
+
+{% block content %}
+<h2 style="font-family: var(--font-code); color: var(--color-white); text-transform: uppercase; margin-bottom: var(--space-4);">Manage Task</h2>
+
+<div class="card card-pending">
+    <form method="post" id="task-form">
+        {% csrf_token %}
+        
+        <!-- Task Content -->
+        <div style="margin-bottom: var(--space-4);">
+            <label for="{{ form.content.id_for_label }}">Task Description</label>
+            {{ form.content }}
+            {% if form.content.errors %}<div style="color: var(--color-error); font-size: var(--text-small);">{{ form.content.errors }}</div>{% endif %}
+        </div>
+
+        <!-- Deadline with Quick Presets -->
+        <div style="margin-bottom: var(--space-4);">
+            <label for="{{ form.deadline.id_for_label }}" style="display: flex; justify-content: space-between;">
+                <span>Deadline</span>
+                <span style="font-size: 10px; opacity: 0.6;">FORMAT: YYYY-MM-DD HH:MM</span>
+            </label>
+            
+            {{ form.deadline }}
+            
+            <!-- Quick Presets -->
+            <div style="display: flex; gap: var(--space-2); margin-top: var(--space-2); flex-wrap: wrap;">
+                <button type="button" onclick="setDeadlinePreset(0)" class="btn" style="padding: 4px 8px; font-size: 10px; background: var(--color-void); border: 1px solid var(--color-border); color: var(--color-white);">[TODAY]</button>
+                <button type="button" onclick="setDeadlinePreset(1)" class="btn" style="padding: 4px 8px; font-size: 10px; background: var(--color-void); border: 1px solid var(--color-border); color: var(--color-white);">[TOMORROW]</button>
+                <button type="button" onclick="setDeadlinePreset(7)" class="btn" style="padding: 4px 8px; font-size: 10px; background: var(--color-void); border: 1px solid var(--color-border); color: var(--color-white);">[+7 DAYS]</button>
+                <button type="button" onclick="document.getElementById('{{ form.deadline.id_for_label }}').value = ''" class="btn" style="padding: 4px 8px; font-size: 10px; background: var(--color-void); border: 1px solid var(--color-error); color: var(--color-error);">[CLEAR]</button>
+            </div>
+            
+            {% if form.deadline.errors %}<div style="color: var(--color-error); font-size: var(--text-small);">{{ form.deadline.errors }}</div>{% endif %}
+        </div>
+
+        <!-- Tags Selection (Checkboxes) -->
+        <div style="margin-bottom: var(--space-4);">
+            <label style="display: flex; justify-content: space-between;">
+                <span>Tags</span>
+                <a href="{% url 'todo:tag_create' %}" style="color: var(--color-amber); text-decoration: none; font-size: 10px;">+ CREATE NEW TAG</a>
+            </label>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); background: var(--color-void); padding: var(--space-3); border: 1px solid var(--color-border); margin-top: var(--space-1);">
+                {% for choice in form.tags.field.queryset %}
+                <label style="display: flex; align-items: center; gap: var(--space-2); cursor: pointer; padding: var(--space-1) var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); font-family: var(--font-code); font-size: var(--text-label);">
+                    <input type="checkbox" name="tags" value="{{ choice.pk }}" 
+                        {% if choice.pk in form.tags.value %}checked{% endif %}
+                        style="width: 16px; height: 16px; accent-color: var(--color-amber); cursor: pointer; border-radius: 0;">
+                    <span style="color: var(--color-white);">#{{ choice.name|upper }}</span>
+                </label>
+                {% empty %}
+                <div style="grid-column: 1 / -1; font-size: var(--text-small); opacity: 0.5;">No tags available. Create one first.</div>
+                {% endfor %}
+            </div>
+            {% if form.tags.errors %}<div style="color: var(--color-error); font-size: var(--text-small);">{{ form.tags.errors }}</div>{% endif %}
+        </div>
+
+        <!-- Status -->
+        <div style="display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+            <label style="display: flex; align-items: center; gap: var(--space-2); cursor: pointer; font-family: var(--font-code); font-size: var(--text-label);">
+                <input type="checkbox" name="is_done" {% if form.is_done.value %}checked{% endif %}
+                    style="width: 18px; height: 18px; accent-color: var(--color-amber); cursor: pointer;">
+                <span style="color: var(--color-white); font-weight: 700;">MARK AS COMPLETED</span>
+            </label>
+        </div>
+
+        <!-- Actions -->
+        <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3);">
+            <button type="submit" class="btn btn-primary" style="padding: var(--space-3) var(--space-5);">Commit Changes</button>
+            <a href="{% url 'todo:task_list' %}" class="btn btn-secondary" style="padding: var(--space-3) var(--space-5);">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    function setDeadlinePreset(days) {
+        const input = document.getElementById('{{ form.deadline.id_for_label }}');
+        const now = new Date();
+        const date = new Date(now);
+        date.setDate(now.getDate() + days);
+        
+        // Formata para o padrão esperado pelo input datetime-local (YYYY-MM-DDTHH:MM)
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = "18"; // Default para o fim da tarde
+        const minutes = "00";
+        
+        input.value = `${year}-${month}-${day}T${hours}:${minutes}`;
+    }
+</script>
+{% endblock %}
