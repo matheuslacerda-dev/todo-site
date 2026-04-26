@@ -106,21 +106,21 @@ Open [http://localhost:8000](http://localhost:8000) in your browser.
 
 ## Environment Variables
 
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `SECRET_KEY` | Django secret key for security | (development fallback) |
-| `DEBUG` | Toggle debug mode | `True` |
-| `ALLOWED_HOSTS` | Allowed host headers | `localhost 127.0.0.1 .railway.app` |
-| `DATABASE_URL` | Connection string for DB | `sqlite:///db.sqlite3` |
+| Variable        | Description                    | Default                            |
+| :-------------- | :----------------------------- | :--------------------------------- |
+| `SECRET_KEY`    | Django secret key for security | (development fallback)             |
+| `DEBUG`         | Toggle debug mode              | `True`                             |
+| `ALLOWED_HOSTS` | Allowed host headers           | `localhost 127.0.0.1 .railway.app` |
+| `DATABASE_URL`  | Connection string for DB       | `sqlite:///db.sqlite3`             |
 
 ## Available Scripts
 
-| Command | Description |
-| :--- | :--- |
-| `uv run manage.py migrate` | Apply database migrations |
+| Command                          | Description                        |
+| :------------------------------- | :--------------------------------- |
+| `uv run manage.py migrate`       | Apply database migrations          |
 | `uv run manage.py collectstatic` | Gather static files for production |
-| `uv run manage.py runserver` | Run local development server |
-| `uv run manage.py test` | Run test suite |
+| `uv run manage.py runserver`     | Run local development server       |
+| `uv run manage.py test`          | Run test suite                     |
 
 ## Deployment on Railway
 
@@ -134,6 +134,7 @@ This project is configured for **Railway** out of the box.
 4. **Deploy**: Railway will build the app using `uv` (it detects `pyproject.toml`) and start the server.
 
 The `Procfile` ensures the web process starts correctly:
+
 ```bash
 web: gunicorn todolist.wsgi --log-file -
 ```
